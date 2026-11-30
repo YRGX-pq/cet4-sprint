@@ -345,7 +345,10 @@ function editDay(name, index) {
 function togglePlanTask(name, dayIndex, taskIndex) {
   const p = progressOf(name);
   const arr = p[dayIndex] || [];
-  arr[taskIndex] = !arr[taskIndex];
+  const nextValue = !arr[taskIndex];
+  if (nextValue && !window.confirm('确认完成这项今日任务吗？完成后将计入今日进度。')) return;
+  if (!nextValue && !window.confirm('确认取消这项任务的完成状态吗？')) return;
+  arr[taskIndex] = nextValue;
   p[dayIndex] = arr;
   save(); render();
 }
@@ -367,6 +370,7 @@ function completeToday() {
   const idx = currentDayIndex(name);
   const day = planDays(name, idx);
   const p = progressOf(name);
+  if (!window.confirm('确认完成今天的全部计划吗？')) return;
   p[idx] = day.tasks.map(() => true);
   state.streak += 1;
   save(); render();
@@ -422,7 +426,7 @@ function openExamCrafts() {
 }
 
 /* ---------------- 学习资料 ---------------- */
-function materials() {
+function addStudyPost(){const text=document.getElementById('studyPostInput')?.value.trim();if(!text){alert('请先写下你的方法');return}state.studyPosts=state.studyPosts||[];state.studyPosts.unshift({id:Date.now(),text,createdAt:new Date().toLocaleString('zh-CN'),author:'本地学习者'});save();render()} function deleteStudyPost(id){if(!confirm('确认删除这条方法吗？'))return;state.studyPosts=(state.studyPosts||[]).filter(p=>p.id!==id);save();render()} function materials() {
   return '<div class="top"><div><div class="eyebrow">CET-4 备考资料库</div><div class="title">学习资料</div></div>' +
     '<div class="study-links"><button class="ghost" onclick="openLearningSite()">BBC Learning English</button>' +
     '<button class="ghost" onclick="openKoolearn()">新东方四级备考</button>' +
@@ -473,7 +477,8 @@ function materials() {
     '<p class="muted"><b>十、作文提分：</b>背万能句与模板，而不是背整篇文章；练习时先只写结构不写全文，3 分钟构思 + 7 分钟组织句式。格式必须区分看图、观点、书信与报告。</p>' +
     '<p class="muted"><b>十一、翻译保底：</b>人工阅卷看踩分点与语法错误；用基础词与简单句，优先把意思表达完整，宁可意译也不要空着；历史、文化、经济、社会类主题词汇单独记。</p>' +
     '<p class="muted"><b>十二、考场安排：</b>8:45 验录入场，9:10 起写作 30 分钟，9:40 起听力 25 分钟，10:10 起阅读与翻译 70 分钟；携带身份证、准考证、HB-2B 铅笔与黑色签字笔。</p></section>' +
-    '<section class="card side"><h3>常用连词</h3>' +
+    '<section class="card side"><h3>学习交流平台</h3><p class="muted">留下你的四级备考方法，内容保存在当前浏览器中。</p><textarea id="studyPostInput" rows="4" placeholder="例如：我每天用精听+复述训练听力……" style="width:100%;padding:12px;border:1px solid #dfe4ee;border-radius:10px;resize:vertical"></textarea><button class="primary" style="margin-top:10px" onclick="addStudyPost()">发布我的方法</button>' +
+    '<div style="margin-top:16px">' + ((state.studyPosts||[]).length ? state.studyPosts.map(p=>'<div class="task-row" style="align-items:flex-start"><div class="icon">💡</div><div class="task-info"><b>'+esc(p.author||'学习者')+'</b><span class="muted">'+esc(p.createdAt||'')+'</span><p style="margin:6px 0;line-height:1.6">'+esc(p.text)+'</p><button class="ghost" onclick="deleteStudyPost('+p.id+')">删除</button></div></div>').join('') : '<p class="muted">还没有方法分享，成为第一个分享者吧。</p>') + '</div></section>' +
     '<p class="muted">表先后：first, second, finally, last but not least</p>' +
     '<p class="muted">表因果：because, since, as, due to, therefore, thus, consequently</p>' +
     '<p class="muted">表转折：but, however, though, even though, despite, in spite of, yet</p>' +
