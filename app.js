@@ -426,7 +426,8 @@ function materials() {
   return '<div class="top"><div><div class="eyebrow">CET-4 备考资料库</div><div class="title">学习资料</div></div>' +
     '<div class="study-links"><button class="ghost" onclick="openLearningSite()">BBC Learning English</button>' +
     '<button class="ghost" onclick="openKoolearn()">新东方四级备考</button>' +
-    '<button class="ghost" onclick="openExamTopics()">ExamCrafts 题库</button></div></div>' +
+    '<button class="ghost" onclick="openExamTopics()">ExamCrafts 题库</button>' +
+    '<button class="ghost" onclick="openGrammarSite()">语法学习</button></div></div>' +
     '<div class="grid">' +
     '<section class="card task"><h3>四级试卷结构</h3><p class="muted">总分 710 分 · 425 分过线 · 总时长 125 分钟</p>' +
     '<div class="task-row"><div class="task-info"><b>写作</b><span class="muted">1题 · 15%（106.5分）· 30分钟</span></div><span class="tag">15%</span></div>' +
@@ -452,7 +453,14 @@ function materials() {
     '<div class="task-row"><div class="task-info"><b>reduce stress</b><span class="muted">减轻压力 · Regular exercise can reduce stress.</span></div><span class="tag">听力高频词组</span></div>' +
     '<div class="task-row"><div class="task-info"><b>contribute to</b><span class="muted">促成；有助于 · Reading contributes to language learning.</span></div><span class="tag">作文高频词组</span></div>' +
     '<div class="task-row"><div class="task-info"><b>sustainable /səˈsteɪnəbl/</b><span class="muted">可持续的 · We need sustainable development.</span></div><span class="tag">翻译高频词</span></div></section>' +
-    '<section class="card task"><h3>四级高效备考攻略</h3>' +
+    '<section class="card task"><h3>知乎攻略提炼：高效四级备考框架</h3>' +
+    '<p class="muted"><b>核心原则：</b>以真题为中心，先做诊断，再按得分效率分配时间；基础薄弱时不要试图一次性背完全部词汇，优先掌握高频词、模糊词和真题语境。</p>' +
+    '<p class="muted"><b>词汇：</b>先快速筛出认识、模糊和陌生词，优先复习模糊词；做真题后把生词直接标在原句旁，利用语境重复记忆，避免只背孤立中文释义。</p>' +
+    '<p class="muted"><b>听力：</b>采用“限时泛听 → 逐句精听 → 对照原文复听”三步法。练习时提前读选项，抓数字、时间、地点和转折；单题不要过度纠结，边听边涂卡。</p>' +
+    '<p class="muted"><b>阅读：</b>建议优先做仔细阅读，再做段落匹配，最后做选词填空。使用 KLA：Keyword 圈关键词、Locate 回原文定位、Analyze 比较选项与原文的同义替换。</p>' +
+    '<p class="muted"><b>写作：</b>背“功能句”而非整篇范文，准备开头、论证、举例、转折和结尾句；限时练习先列提纲，再完成文章，确保结构清楚、语法少错。</p>' +
+    '<p class="muted"><b>翻译：</b>先提取主谓宾，再补充定语和状语；长句按意群拆分，不会的词用简单表达替代，优先保证关键信息完整。</p>' +
+    '<p class="muted"><b>短期冲刺：</b>时间越少越要聚焦真题、听力和阅读高分题型；每次训练都记录错因，并把复盘结果转化为下一天任务。</p></section>' +
     '<p class="muted"><b>一、得分性价比：</b>性价比 = 分值 ÷ 时间。听力约 9.94，阅读约 6.21，写作与翻译各约 3.55。时间有限时先攻听力、再攻阅读，最后处理输出项。</p>' +
     '<p class="muted"><b>二、常见误区：</b>不必先系统刷完整本单词书，也不必先补完整语法；四级看的是做题对错。尽量只刷真题，模拟题留到基础成型后。</p>' +
     '<p class="muted"><b>三、词汇策略：</b>先扫一遍高频词表，划掉已认识的；优先背“有点印象但不确定”的模糊词，生词最后处理。做题时把模糊词直接标注在原句旁边。</p>' +
@@ -483,6 +491,7 @@ function materials() {
 function openLearningSite() { window.open('https://www.bbc.co.uk/learningenglish/', '_blank', 'noopener,noreferrer'); }
 function openKoolearn() { window.open('https://cet4.koolearn.com/beikao/', '_blank', 'noopener,noreferrer'); }
 function openExamTopics() { window.open('https://examcrafts.com/cet/topic', '_blank', 'noopener,noreferrer'); }
+function openGrammarSite() { window.open('https://www.englishgrammar.org/', '_blank', 'noopener,noreferrer'); }
 
 /* ---------------- 设置 ---------------- */
 function settings() {
