@@ -1,12 +1,11 @@
-/* CET-4 Sprint · 两周及长期备考平台
- * 纯前端单页应用，所有数据保存在浏览器 localStorage
+/* CET-4 Sprint 路 涓ゅ懆鍙婇暱鏈熷鑰冨钩鍙? * 绾墠绔崟椤靛簲鐢紝鎵€鏈夋暟鎹繚瀛樺湪娴忚鍣?localStorage
  */
 const LS_KEY = 'cet4_state';
 
 const DEFAULTS = {
-  page: '今日',
-  module: '听力',
-  planName: '14天备考计划',
+  page: '浠婃棩',
+  module: '鍚姏',
+  planName: '14澶╁鑰冭鍒?,
   planOverrides: {},
   customPlan: null,
   planProgress: {},
@@ -35,105 +34,105 @@ const DEFAULTS = {
 
 const state = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(LS_KEY) || 'null') || {});
 
-/* ---------------- 计划库 ---------------- */
+/* ---------------- 璁″垝搴?---------------- */
 const SHORT_PLANS = {
-  '7天备考计划': [
-    ['D1 词汇诊断 + 听力基础', ['高频词汇 40 个', '听力短对话 2 组']],
-    ['D2 听力短对话 + 高频词', ['听力短对话 2 组', '高频词汇 40 个', '错题复盘']],
-    ['D3 阅读定位 + 选词填空', ['选词填空 1 篇', '仔细阅读 1 篇', '错题复盘']],
-    ['D4 写作模板 + 翻译句式', ['作文模板 3 段', '翻译句型 5 组', '限时写作 1 篇']],
-    ['D5 长对话 + 段落匹配', ['听力长对话 1 组', '段落匹配 1 篇', '错题复盘']],
-    ['D6 综合练习 + 复盘', ['综合套题 1 套', '错题本清零']],
-    ['D7 小型模考 + 总结', ['半套模考', '模考复盘', '考前策略整理']]
+  '7澶╁鑰冭鍒?: [
+    ['D1 璇嶆眹璇婃柇 + 鍚姏鍩虹', ['楂橀璇嶆眹 40 涓?, '鍚姏鐭璇?2 缁?]],
+    ['D2 鍚姏鐭璇?+ 楂橀璇?, ['鍚姏鐭璇?2 缁?, '楂橀璇嶆眹 40 涓?, '閿欓澶嶇洏']],
+    ['D3 闃呰瀹氫綅 + 閫夎瘝濉┖', ['閫夎瘝濉┖ 1 绡?, '浠旂粏闃呰 1 绡?, '閿欓澶嶇洏']],
+    ['D4 鍐欎綔妯℃澘 + 缈昏瘧鍙ュ紡', ['浣滄枃妯℃澘 3 娈?, '缈昏瘧鍙ュ瀷 5 缁?, '闄愭椂鍐欎綔 1 绡?]],
+    ['D5 闀垮璇?+ 娈佃惤鍖归厤', ['鍚姏闀垮璇?1 缁?, '娈佃惤鍖归厤 1 绡?, '閿欓澶嶇洏']],
+    ['D6 缁煎悎缁冧範 + 澶嶇洏', ['缁煎悎濂楅 1 濂?, '閿欓鏈竻闆?]],
+    ['D7 灏忓瀷妯¤€?+ 鎬荤粨', ['鍗婂妯¤€?, '妯¤€冨鐩?, '鑰冨墠绛栫暐鏁寸悊']]
   ],
-  '14天备考计划': [
-    ['D1 诊断与高频词汇', ['诊断测试 1 套', '高频词汇 40 个']],
-    ['D2 听力短对话', ['听力短对话 3 组', '精听 1 段', '错题复盘']],
-    ['D3 仔细阅读', ['仔细阅读 2 篇', '限时训练', '错题复盘']],
-    ['D4 写作三段式 + 翻译基础', ['作文模板背诵', '翻译句型 5 组', '写作 1 篇']],
-    ['D5 听力篇章', ['听力篇章 2 篇', '精听听力 1 套']],
-    ['D6 信息匹配', ['段落匹配 2 篇', '选词填空 1 篇', '错题复盘']],
-    ['D7 周测与复盘', ['周测 1 套', '错题本清零', '弱项统计']],
-    ['D8 词汇薄弱项 + 精听', ['薄弱词汇 60 个', '精听 1 套']],
-    ['D9 阅读推断与主旨', ['主旨题 10 道', '推断题 10 道']],
-    ['D10 写作限时 + 翻译', ['限时写作 1 篇', '翻译 1 段', '对照范文']],
-    ['D11 听力套题', ['听力套题 1 套', '错题复盘']],
-    ['D12 阅读套题', ['阅读套题 1 套', '错题复盘']],
-    ['D13 整套模考', ['全真模考 1 套', '模考评分']],
-    ['D14 错题清零 + 考场策略', ['错题本清零', '考场策略梳理', '考前心态调整']]
+  '14澶╁鑰冭鍒?: [
+    ['D1 璇婃柇涓庨珮棰戣瘝姹?, ['璇婃柇娴嬭瘯 1 濂?, '楂橀璇嶆眹 40 涓?]],
+    ['D2 鍚姏鐭璇?, ['鍚姏鐭璇?3 缁?, '绮惧惉 1 娈?, '閿欓澶嶇洏']],
+    ['D3 浠旂粏闃呰', ['浠旂粏闃呰 2 绡?, '闄愭椂璁粌', '閿欓澶嶇洏']],
+    ['D4 鍐欎綔涓夋寮?+ 缈昏瘧鍩虹', ['浣滄枃妯℃澘鑳岃', '缈昏瘧鍙ュ瀷 5 缁?, '鍐欎綔 1 绡?]],
+    ['D5 鍚姏绡囩珷', ['鍚姏绡囩珷 2 绡?, '绮惧惉鍚姏 1 濂?]],
+    ['D6 淇℃伅鍖归厤', ['娈佃惤鍖归厤 2 绡?, '閫夎瘝濉┖ 1 绡?, '閿欓澶嶇洏']],
+    ['D7 鍛ㄦ祴涓庡鐩?, ['鍛ㄦ祴 1 濂?, '閿欓鏈竻闆?, '寮遍」缁熻']],
+    ['D8 璇嶆眹钖勫急椤?+ 绮惧惉', ['钖勫急璇嶆眹 60 涓?, '绮惧惉 1 濂?]],
+    ['D9 闃呰鎺ㄦ柇涓庝富鏃?, ['涓绘棬棰?10 閬?, '鎺ㄦ柇棰?10 閬?]],
+    ['D10 鍐欎綔闄愭椂 + 缈昏瘧', ['闄愭椂鍐欎綔 1 绡?, '缈昏瘧 1 娈?, '瀵圭収鑼冩枃']],
+    ['D11 鍚姏濂楅', ['鍚姏濂楅 1 濂?, '閿欓澶嶇洏']],
+    ['D12 闃呰濂楅', ['闃呰濂楅 1 濂?, '閿欓澶嶇洏']],
+    ['D13 鏁村妯¤€?, ['鍏ㄧ湡妯¤€?1 濂?, '妯¤€冭瘎鍒?]],
+    ['D14 閿欓娓呴浂 + 鑰冨満绛栫暐', ['閿欓鏈竻闆?, '鑰冨満绛栫暐姊崇悊', '鑰冨墠蹇冩€佽皟鏁?]]
   ]
 };
 
 const WEEK_THEMES = {
-  '一个月备考计划': [
-    ['第1周：词汇与听力基础', ['词汇', '听力']],
-    ['第2周：阅读三题型专项', ['选词填空', '段落匹配', '阅读理解']],
-    ['第3周：写作翻译输出', ['写作', '翻译']],
-    ['第4周：模考与复盘', ['模考', '复盘']]
+  '涓€涓湀澶囪€冭鍒?: [
+    ['绗?鍛細璇嶆眹涓庡惉鍔涘熀纭€', ['璇嶆眹', '鍚姏']],
+    ['绗?鍛細闃呰涓夐鍨嬩笓椤?, ['閫夎瘝濉┖', '娈佃惤鍖归厤', '闃呰鐞嗚В']],
+    ['绗?鍛細鍐欎綔缈昏瘧杈撳嚭', ['鍐欎綔', '缈昏瘧']],
+    ['绗?鍛細妯¤€冧笌澶嶇洏', ['妯¤€?, '澶嶇洏']]
   ],
-  '2个月备考计划': [
-    ['第1周：核心词汇', ['词汇']],
-    ['第2周：语法与阅读基础', ['阅读理解', '语法']],
-    ['第3周：听力分题型训练', ['听力']],
-    ['第4周：听力篇章突破', ['听力', '复盘']],
-    ['第5周：阅读与写作', ['阅读理解', '写作']],
-    ['第6周：翻译专项', ['翻译', '词汇']],
-    ['第7周：模考冲刺', ['模考']],
-    ['第8周：错题整理与考场策略', ['复盘']]
+  '2涓湀澶囪€冭鍒?: [
+    ['绗?鍛細鏍稿績璇嶆眹', ['璇嶆眹']],
+    ['绗?鍛細璇硶涓庨槄璇诲熀纭€', ['闃呰鐞嗚В', '璇硶']],
+    ['绗?鍛細鍚姏鍒嗛鍨嬭缁?, ['鍚姏']],
+    ['绗?鍛細鍚姏绡囩珷绐佺牬', ['鍚姏', '澶嶇洏']],
+    ['绗?鍛細闃呰涓庡啓浣?, ['闃呰鐞嗚В', '鍐欎綔']],
+    ['绗?鍛細缈昏瘧涓撻」', ['缈昏瘧', '璇嶆眹']],
+    ['绗?鍛細妯¤€冨啿鍒?, ['妯¤€?]],
+    ['绗?鍛細閿欓鏁寸悊涓庤€冨満绛栫暐', ['澶嶇洏']]
   ],
-  '3个月备考计划': [
-    ['第1月 第1周：基础词汇', ['词汇']],
-    ['第1月 第2周：语法与听力入门', ['语法', '听力']],
-    ['第1月 第3周：阅读入门', ['选词填空', '阅读理解']],
-    ['第1月 第4周：写作翻译入门', ['写作', '翻译']],
-    ['第2月 第1周：听力专项', ['听力']],
-    ['第2月 第2周：阅读专项', ['段落匹配', '阅读理解']],
-    ['第2月 第3周：写作专项', ['写作']],
-    ['第2月 第4周：翻译专项', ['翻译']],
-    ['第3月 第1周：真题套卷', ['模考']],
-    ['第3月 第2周：计时训练', ['听力', '阅读理解']],
-    ['第3月 第3周：薄弱项强化', ['复盘']],
-    ['第3月 第4周：全真模考与复盘', ['模考', '复盘']]
+  '3涓湀澶囪€冭鍒?: [
+    ['绗?鏈?绗?鍛細鍩虹璇嶆眹', ['璇嶆眹']],
+    ['绗?鏈?绗?鍛細璇硶涓庡惉鍔涘叆闂?, ['璇硶', '鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰鍏ラ棬', ['閫夎瘝濉┖', '闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍐欎綔缈昏瘧鍏ラ棬', ['鍐欎綔', '缈昏瘧']],
+    ['绗?鏈?绗?鍛細鍚姏涓撻」', ['鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰涓撻」', ['娈佃惤鍖归厤', '闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍐欎綔涓撻」', ['鍐欎綔']],
+    ['绗?鏈?绗?鍛細缈昏瘧涓撻」', ['缈昏瘧']],
+    ['绗?鏈?绗?鍛細鐪熼濂楀嵎', ['妯¤€?]],
+    ['绗?鏈?绗?鍛細璁℃椂璁粌', ['鍚姏', '闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細钖勫急椤瑰己鍖?, ['澶嶇洏']],
+    ['绗?鏈?绗?鍛細鍏ㄧ湡妯¤€冧笌澶嶇洏', ['妯¤€?, '澶嶇洏']]
   ],
-  '6个月备考计划': [
-    ['第1月 第1周：夯实词汇', ['词汇']],
-    ['第1月 第2周：语法基础', ['语法']],
-    ['第1月 第3周：听力入门', ['听力']],
-    ['第1月 第4周：阅读入门', ['选词填空', '阅读理解']],
-    ['第2月 第1周：听力突破', ['听力']],
-    ['第2月 第2周：阅读突破', ['段落匹配', '阅读理解']],
-    ['第2月 第3周：写作基础', ['写作']],
-    ['第2月 第4周：翻译基础', ['翻译']],
-    ['第3月 第1周：词汇强化', ['词汇']],
-    ['第3月 第2周：听力真题', ['听力']],
-    ['第3月 第3周：阅读真题', ['阅读理解']],
-    ['第3月 第4周：写作输出', ['写作']],
-    ['第4月 第1周：翻译真题', ['翻译']],
-    ['第4月 第2周：真题套卷', ['模考']],
-    ['第4月 第3周：模拟考试', ['模考']],
-    ['第4月 第4周：阶段复盘', ['复盘']],
-    ['第5月 第1周：薄弱项强化', ['复盘']],
-    ['第5月 第2周：写作提升', ['写作']],
-    ['第5月 第3周：听力提速', ['听力']],
-    ['第5月 第4周：阅读提速', ['阅读理解']],
-    ['第6月 第1周：全真模考', ['模考']],
-    ['第6月 第2周：考场策略', ['复盘']],
-    ['第6月 第3周：考前冲刺', ['模考']],
-    ['第6月 第4周：最终复盘', ['复盘']]
+  '6涓湀澶囪€冭鍒?: [
+    ['绗?鏈?绗?鍛細澶疄璇嶆眹', ['璇嶆眹']],
+    ['绗?鏈?绗?鍛細璇硶鍩虹', ['璇硶']],
+    ['绗?鏈?绗?鍛細鍚姏鍏ラ棬', ['鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰鍏ラ棬', ['閫夎瘝濉┖', '闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍚姏绐佺牬', ['鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰绐佺牬', ['娈佃惤鍖归厤', '闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍐欎綔鍩虹', ['鍐欎綔']],
+    ['绗?鏈?绗?鍛細缈昏瘧鍩虹', ['缈昏瘧']],
+    ['绗?鏈?绗?鍛細璇嶆眹寮哄寲', ['璇嶆眹']],
+    ['绗?鏈?绗?鍛細鍚姏鐪熼', ['鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰鐪熼', ['闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍐欎綔杈撳嚭', ['鍐欎綔']],
+    ['绗?鏈?绗?鍛細缈昏瘧鐪熼', ['缈昏瘧']],
+    ['绗?鏈?绗?鍛細鐪熼濂楀嵎', ['妯¤€?]],
+    ['绗?鏈?绗?鍛細妯℃嫙鑰冭瘯', ['妯¤€?]],
+    ['绗?鏈?绗?鍛細闃舵澶嶇洏', ['澶嶇洏']],
+    ['绗?鏈?绗?鍛細钖勫急椤瑰己鍖?, ['澶嶇洏']],
+    ['绗?鏈?绗?鍛細鍐欎綔鎻愬崌', ['鍐欎綔']],
+    ['绗?鏈?绗?鍛細鍚姏鎻愰€?, ['鍚姏']],
+    ['绗?鏈?绗?鍛細闃呰鎻愰€?, ['闃呰鐞嗚В']],
+    ['绗?鏈?绗?鍛細鍏ㄧ湡妯¤€?, ['妯¤€?]],
+    ['绗?鏈?绗?鍛細鑰冨満绛栫暐', ['澶嶇洏']],
+    ['绗?鏈?绗?鍛細鑰冨墠鍐插埡', ['妯¤€?]],
+    ['绗?鏈?绗?鍛細鏈€缁堝鐩?, ['澶嶇洏']]
   ]
 };
 
 const MODULE_TIPS = {
-  词汇: '先判断词性与固定搭配，再结合上下文排除；优先记高频与模糊词。',
-  听力: '预读选项，抓数字、时间、地点与转折词；听到同义替换优先选择。',
-  选词填空: '先判断语境与词性，再检查时态、单复数和词形变化。',
-  段落匹配: '关注段落首尾句、专有名词与多处重复关键词，逐条比对。',
-  阅读理解: '圈题干关键词回原文定位，注意同义替换与否定表达。',
-  写作: '审题后列提纲，三段式展开；句式多样但优先保证语法准确。',
-  翻译: '先提取主谓宾主干，再补定语状语；不会的词用简单表达替代。',
-  语法: '优先掌握四级常考结构：定语从句、状语从句、非谓语与虚拟语气。',
-  模考: '严格计时，写作 30 分钟、听力 25 分钟、阅读 40 分钟、翻译 30 分钟。',
-  复盘: '整理错题成因：定位错误、词义误解、语法错误还是时间不足。'
+  璇嶆眹: '鍏堝垽鏂瘝鎬т笌鍥哄畾鎼厤锛屽啀缁撳悎涓婁笅鏂囨帓闄わ紱浼樺厛璁伴珮棰戜笌妯＄硦璇嶃€?,
+  鍚姏: '棰勮閫夐」锛屾姄鏁板瓧銆佹椂闂淬€佸湴鐐逛笌杞姌璇嶏紱鍚埌鍚屼箟鏇挎崲浼樺厛閫夋嫨銆?,
+  閫夎瘝濉┖: '鍏堝垽鏂澧冧笌璇嶆€э紝鍐嶆鏌ユ椂鎬併€佸崟澶嶆暟鍜岃瘝褰㈠彉鍖栥€?,
+  娈佃惤鍖归厤: '鍏虫敞娈佃惤棣栧熬鍙ャ€佷笓鏈夊悕璇嶄笌澶氬閲嶅鍏抽敭璇嶏紝閫愭潯姣斿銆?,
+  闃呰鐞嗚В: '鍦堥骞插叧閿瘝鍥炲師鏂囧畾浣嶏紝娉ㄦ剰鍚屼箟鏇挎崲涓庡惁瀹氳〃杈俱€?,
+  鍐欎綔: '瀹￠鍚庡垪鎻愮翰锛屼笁娈靛紡灞曞紑锛涘彞寮忓鏍蜂絾浼樺厛淇濊瘉璇硶鍑嗙‘銆?,
+  缈昏瘧: '鍏堟彁鍙栦富璋撳涓诲共锛屽啀琛ュ畾璇姸璇紱涓嶄細鐨勮瘝鐢ㄧ畝鍗曡〃杈炬浛浠ｃ€?,
+  璇硶: '浼樺厛鎺屾彙鍥涚骇甯歌€冪粨鏋勶細瀹氳浠庡彞銆佺姸璇粠鍙ャ€侀潪璋撹涓庤櫄鎷熻姘斻€?,
+  妯¤€? '涓ユ牸璁℃椂锛屽啓浣?30 鍒嗛挓銆佸惉鍔?25 鍒嗛挓銆侀槄璇?40 鍒嗛挓銆佺炕璇?30 鍒嗛挓銆?,
+  澶嶇洏: '鏁寸悊閿欓鎴愬洜锛氬畾浣嶉敊璇€佽瘝涔夎瑙ｃ€佽娉曢敊璇繕鏄椂闂翠笉瓒炽€?
 };
 
 function buildLibrary() {
@@ -148,8 +147,8 @@ function buildLibrary() {
       for (let d = 0; d < 7; d++) {
         const mod = modules[d % modules.length];
         days.push({
-          title: theme[0] + ' · ' + mod + '训练',
-          tasks: [mod + '专项训练', '词汇积累 20 个', '错题复盘与笔记']
+          title: theme[0] + ' 路 ' + mod + '璁粌',
+          tasks: [mod + '涓撻」璁粌', '璇嶆眹绉疮 20 涓?, '閿欓澶嶇洏涓庣瑪璁?]
         });
       }
     });
@@ -161,24 +160,24 @@ function buildLibrary() {
 const LIBRARY = buildLibrary();
 
 function planNames() {
-  return Object.keys(LIBRARY).concat(state.customPlan ? ['我的自定义计划'] : []);
+  return Object.keys(LIBRARY).concat(state.customPlan ? ['鎴戠殑鑷畾涔夎鍒?] : []);
 }
 
 function currentPlan(name) {
-  name = name || state.planName || '14天备考计划';
-  if (name === '我的自定义计划' && state.customPlan) return state.customPlan;
-  return LIBRARY[name] || LIBRARY['14天备考计划'];
+  name = name || state.planName || '14澶╁鑰冭鍒?;
+  if (name === '鎴戠殑鑷畾涔夎鍒? && state.customPlan) return state.customPlan;
+  return LIBRARY[name] || LIBRARY['14澶╁鑰冭鍒?];
 }
 
 function currentPlanName() {
-  return state.planName || '14天备考计划';
+  return state.planName || '14澶╁鑰冭鍒?;
 }
 
 function planDays(name, index) {
-  const list = name === '我的自定义计划' ? (state.customPlan || []) : (LIBRARY[name] || []);
+  const list = name === '鎴戠殑鑷畾涔夎鍒? ? (state.customPlan || []) : (LIBRARY[name] || []);
   const override = (state.planOverrides[name] || {})[index];
   if (override) return { title: override.title, tasks: override.tasks };
-  return list[index] || { title: '第 ' + (index + 1) + ' 天', tasks: ['学习任务 1', '学习任务 2', '错题复盘'] };
+  return list[index] || { title: '绗?' + (index + 1) + ' 澶?, tasks: ['瀛︿範浠诲姟 1', '瀛︿範浠诲姟 2', '閿欓澶嶇洏'] };
 }
 
 function progressOf(name) {
@@ -213,7 +212,7 @@ function currentDayIndex(name) {
   return Math.max(0, total - 1);
 }
 
-/* ---------------- 工具 ---------------- */
+/* ---------------- 宸ュ叿 ---------------- */
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
 function esc(text) {
   return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -224,22 +223,22 @@ function formatTime(seconds) {
   return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 }
 
-/* ---------------- 导航 ---------------- */
-const NAV_ITEMS = ['今日', '计划', '专项训练', '学习资料', '模拟考试', '我的设置'];
-const NAV_ICONS = { '今日': '⌂', '计划': '▦', '专项训练': '◈', '学习资料': '▤', '模拟考试': '◉', '我的设置': '⚙' };
+/* ---------------- 瀵艰埅 ---------------- */
+const NAV_ITEMS = ['浠婃棩', '璁″垝', '涓撻」璁粌', '瀛︿範璧勬枡', '妯℃嫙鑰冭瘯', '鎴戠殑璁剧疆'];
+const NAV_ICONS = { '浠婃棩': '鈱?, '璁″垝': '鈻?, '涓撻」璁粌': '鈼?, '瀛︿範璧勬枡': '鈻?, '妯℃嫙鑰冭瘯': '鈼?, '鎴戠殑璁剧疆': '鈿? };
 
 function nav() {
   return '<aside class="sidebar"><div class="brand">CET-4 <span>SPRINT</span></div><div class="nav">' +
-    NAV_ITEMS.map(x => '<button class="' + (state.page === x ? 'active' : '') + '" onclick="go(\'' + x + '\')">' + NAV_ICONS[x] + '　' + x + '</button>').join('') +
-    '</div><div class="sidebar-foot">本地模式 · 数据保存在浏览器</div></aside>';
+    NAV_ITEMS.map(x => '<button class="' + (state.page === x ? 'active' : '') + '" onclick="go(\'' + x + '\')">' + NAV_ICONS[x] + '銆€' + x + '</button>').join('') +
+    '</div><div class="sidebar-foot">鏈湴妯″紡 路 鏁版嵁淇濆瓨鍦ㄦ祻瑙堝櫒</div></aside>';
 }
 
 function mobile() {
-  const items = ['今日', '计划', '专项训练', '学习资料', '我的设置'];
+  const items = ['浠婃棩', '璁″垝', '涓撻」璁粌', '瀛︿範璧勬枡', '鎴戠殑璁剧疆'];
   return '<nav class="mobile-nav">' + items.map(x => '<button class="' + (state.page === x ? 'active' : '') + '" onclick="go(\'' + x + '\')">' + x + '</button>').join('') + '</nav>';
 }
 
-/* ---------------- 首页 ---------------- */
+/* ---------------- 棣栭〉 ---------------- */
 function dashboard() {
   const name = currentPlanName();
   const days = currentPlan();
@@ -254,37 +253,37 @@ function dashboard() {
     const unlocked = dayUnlocked(name, i);
     const active = i === idx;
     const cls = done ? 'done' : (active ? 'active' : (unlocked ? '' : 'locked'));
-    const mark = done ? '✓' : (unlocked ? '' : '🔒');
-    return '<div class="day ' + cls + '" onclick="pickDay(' + i + ')" title="第 ' + (i + 1) + ' 天">' + (i + 1) + '<br><small>' + mark + '</small></div>';
+    const mark = done ? '鉁? : (unlocked ? '' : '馃敀');
+    return '<div class="day ' + cls + '" onclick="pickDay(' + i + ')" title="绗?' + (i + 1) + ' 澶?>' + (i + 1) + '<br><small>' + mark + '</small></div>';
   }).join('');
 
   return '<div class="top"><div><div class="eyebrow">' + new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }) +
-    ' · 冲刺第 ' + (idx + 1) + ' 天</div><div class="title">今天也要稳稳提分 ✨</div></div><button class="primary" onclick="go(\'专项训练\')">开始学习</button></div>' +
+    ' 路 鍐插埡绗?' + (idx + 1) + ' 澶?/div><div class="title">浠婂ぉ涔熻绋崇ǔ鎻愬垎 鉁?/div></div><button class="primary" onclick="go(\'涓撻」璁粌\')">寮€濮嬪涔?/button></div>' +
     '<div class="grid">' +
-    '<section class="card hero"><div class="eyebrow">距离考试还有</div><h2>' + daysLeft() + ' 天</h2>' +
-    '<p>目标分数 <b>' + state.target + '</b> · 每日学习 <b>' + durationText() + '</b></p>' +
-    '<div class="study-totals"><span>今日累计 <b>' + (state.dailyStudyMinutes || 0) + ' 分钟</b></span><span>本周累计 <b>' + (state.weeklyStudyMinutes || 0) + ' 分钟</b></span>' +
-    '<select onchange="setResetMode(this.value)"><option value="daily"' + (state.studyResetMode === 'daily' ? ' selected' : '') + '>每日清零</option><option value="weekly"' + (state.studyResetMode === 'weekly' ? ' selected' : '') + '>每周清零</option></select>' +
-    '<button class="ghost" onclick="resetStudyCounters()">清零</button></div>' +
+    '<section class="card hero"><div class="eyebrow">璺濈鑰冭瘯杩樻湁</div><h2>' + daysLeft() + ' 澶?/h2>' +
+    '<p>鐩爣鍒嗘暟 <b>' + state.target + '</b> 路 姣忔棩瀛︿範 <b>' + durationText() + '</b></p>' +
+    '<div class="study-totals"><span>浠婃棩绱 <b>' + (state.dailyStudyMinutes || 0) + ' 鍒嗛挓</b></span><span>鏈懆绱 <b>' + (state.weeklyStudyMinutes || 0) + ' 鍒嗛挓</b></span>' +
+    '<select onchange="setResetMode(this.value)"><option value="daily"' + (state.studyResetMode === 'daily' ? ' selected' : '') + '>姣忔棩娓呴浂</option><option value="weekly"' + (state.studyResetMode === 'weekly' ? ' selected' : '') + '>姣忓懆娓呴浂</option></select>' +
+    '<button class="ghost" onclick="resetStudyCounters()">娓呴浂</button></div>' +
     '<div class="timer-display">' + (state.pomodoroRunning ? formatTime(state.pomodoroSeconds) : '25:00') + '</div>' +
-    '<button class="primary" onclick="startPomodoro()">' + (state.pomodoroRunning ? '暂停番茄钟' : '▶ 开始番茄钟') + '</button> ' +
-    '<button class="ghost" onclick="resetPomodoro()">重置</button> <button class="ghost" onclick="checkIn()">今日打卡</button></section>' +
-    '<section class="card stat"><div class="muted">连续学习</div><h3>' + state.streak + ' 天</h3><div class="muted">保持节奏，今天完成打卡</div>' +
+    '<button class="primary" onclick="startPomodoro()">' + (state.pomodoroRunning ? '鏆傚仠鐣寗閽? : '鈻?寮€濮嬬暘鑼勯挓') + '</button> ' +
+    '<button class="ghost" onclick="resetPomodoro()">閲嶇疆</button> <button class="ghost" onclick="checkIn()">浠婃棩鎵撳崱</button></section>' +
+    '<section class="card stat"><div class="muted">杩炵画瀛︿範</div><h3>' + state.streak + ' 澶?/h3><div class="muted">淇濇寔鑺傚锛屼粖澶╁畬鎴愭墦鍗?/div>' +
     '<div class="progress" style="margin-top:18px"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
-    '<div class="muted" style="margin-top:10px">' + name + ' · 已完成 ' + doneCount + '/' + days.length + ' 天</div></section>' +
-    '<section class="card task"><div class="section-title"><h3>今日任务 · D' + (idx + 1) + '</h3><span class="tag">' + tasksDone + '/' + day.tasks.length + ' 完成</span></div>' +
+    '<div class="muted" style="margin-top:10px">' + name + ' 路 宸插畬鎴?' + doneCount + '/' + days.length + ' 澶?/div></section>' +
+    '<section class="card task"><div class="section-title"><h3>浠婃棩浠诲姟 路 D' + (idx + 1) + '</h3><span class="tag">' + tasksDone + '/' + day.tasks.length + ' 瀹屾垚</span></div>' +
     '<p class="muted">' + esc(day.title) + '</p>' +
-    day.tasks.map((t, t2) => '<div class="task-row"><div class="icon">' + (t2 + 1) + '</div><div class="task-info"><b>' + esc(t) + '</b><span class="muted">' + (MODULE_TIPS[t.replace(/专项训练|积累 20 个|与笔记|复盘|训练/g, '')] || '') + '</span></div>' +
-    '<button class="check ' + (taskDone(name, idx, t2) ? 'done' : '') + '" onclick="togglePlanTask(\'' + name + '\',' + idx + ',' + t2 + ')">' + (taskDone(name, idx, t2) ? '✓' : '') + '</button></div>').join('') +
-    '<button class="primary" style="margin-top:16px;width:100%" onclick="completeToday()">完成今日计划</button></section>' +
-    '<section class="card side"><div class="section-title"><h3>学习日历 · ' + name + '</h3><span class="muted">共 ' + days.length + ' 天</span></div>' +
+    day.tasks.map((t, t2) => '<div class="task-row"><div class="icon">' + (t2 + 1) + '</div><div class="task-info"><b>' + esc(t) + '</b><span class="muted">' + (MODULE_TIPS[t.replace(/涓撻」璁粌|绉疮 20 涓獆涓庣瑪璁皘澶嶇洏|璁粌/g, '')] || '') + '</span></div>' +
+    '<button class="check ' + (taskDone(name, idx, t2) ? 'done' : '') + '" onclick="togglePlanTask(\'' + name + '\',' + idx + ',' + t2 + ')">' + (taskDone(name, idx, t2) ? '鉁? : '') + '</button></div>').join('') +
+    '<button class="primary" style="margin-top:16px;width:100%" onclick="completeToday()">瀹屾垚浠婃棩璁″垝</button></section>' +
+    '<section class="card side"><div class="section-title"><h3>瀛︿範鏃ュ巻 路 ' + name + '</h3><span class="muted">鍏?' + days.length + ' 澶?/span></div>' +
     '<div class="calendar-scroll"><div class="calendar">' + cells + '</div></div>' +
-    '<div class="muted" style="margin-top:16px">完成当天全部任务后，才能解锁下一天</div>' +
-    '<div class="bar"><span>正确率</span><i style="width:72%"></i><b>72%</b></div></section>' +
+    '<div class="muted" style="margin-top:16px">瀹屾垚褰撳ぉ鍏ㄩ儴浠诲姟鍚庯紝鎵嶈兘瑙ｉ攣涓嬩竴澶?/div>' +
+    '<div class="bar"><span>姝ｇ‘鐜?/span><i style="width:72%"></i><b>72%</b></div></section>' +
     '</div>';
 }
 
-/* ---------------- 计划页 ---------------- */
+/* ---------------- 璁″垝椤?---------------- */
 function plan() {
   const name = currentPlanName();
   const days = currentPlan();
@@ -293,18 +292,18 @@ function plan() {
     const unlocked = dayUnlocked(name, i);
     const done = dayComplete(name, i);
     return '<div class="task-row ' + (unlocked ? '' : 'locked-row') + '"><div class="icon">D' + (i + 1) + '</div>' +
-      '<div class="task-info"><b>' + (unlocked ? esc(day.title) : '🔒 未解锁（请先完成 D' + i + '）') + '</b>' +
-      '<span class="muted">' + day.tasks.map(esc).join(' · ') + '</span></div>' +
-      '<span class="tag">' + (done ? '已完成' : (unlocked ? '进行中' : '未解锁')) + '</span>' +
-      (unlocked ? '<button class="ghost" onclick="editDay(\'' + name + '\',' + i + ')">编辑</button>' : '') + '</div>';
+      '<div class="task-info"><b>' + (unlocked ? esc(day.title) : '馃敀 鏈В閿侊紙璇峰厛瀹屾垚 D' + i + '锛?) + '</b>' +
+      '<span class="muted">' + day.tasks.map(esc).join(' 路 ') + '</span></div>' +
+      '<span class="tag">' + (done ? '宸插畬鎴? : (unlocked ? '杩涜涓? : '鏈В閿?)) + '</span>' +
+      (unlocked ? '<button class="ghost" onclick="editDay(\'' + name + '\',' + i + ')">缂栬緫</button>' : '') + '</div>';
   }).join('');
 
   const options = planNames().map(n => '<option' + (n === name ? ' selected' : '') + '>' + n + '</option>').join('');
-  return '<div class="top"><div><div class="eyebrow">长期规划 · 灵活调整</div><div class="title">学习计划</div></div>' +
+  return '<div class="top"><div><div class="eyebrow">闀挎湡瑙勫垝 路 鐏垫椿璋冩暣</div><div class="title">瀛︿範璁″垝</div></div>' +
     '<select onchange="changePlan(this.value)">' + options + '</select></div>' +
-    '<section class="card"><div class="section-title"><h3>' + name + '（共 ' + days.length + ' 天）</h3>' +
-    '<div style="display:flex;gap:8px"><button class="ghost" onclick="editPlan()">编辑计划</button><button class="ghost" onclick="resetPlanProgress()">重置进度</button></div></div>' +
-    '<p class="muted">每天必须完成全部任务才会解锁下一天。可点击每行“编辑”单独修改当天内容。</p>' + rows + '</section>';
+    '<section class="card"><div class="section-title"><h3>' + name + '锛堝叡 ' + days.length + ' 澶╋級</h3>' +
+    '<div style="display:flex;gap:8px"><button class="ghost" onclick="editPlan()">缂栬緫璁″垝</button><button class="ghost" onclick="resetPlanProgress()">閲嶇疆杩涘害</button></div></div>' +
+    '<p class="muted">姣忓ぉ蹇呴』瀹屾垚鍏ㄩ儴浠诲姟鎵嶄細瑙ｉ攣涓嬩竴澶┿€傚彲鐐瑰嚮姣忚鈥滅紪杈戔€濆崟鐙慨鏀瑰綋澶╁唴瀹广€?/p>' + rows + '</section>';
 }
 
 function changePlan(name) { state.planName = name; save(); render(); }
@@ -315,28 +314,28 @@ function editPlan() {
     const d = planDays(currentPlanName(), i);
     return d.title + ' | ' + d.tasks.join(',');
   }).join('\n');
-  const input = prompt('编辑计划：每行一天，格式为「标题 | 任务1,任务2」', text);
+  const input = prompt('缂栬緫璁″垝锛氭瘡琛屼竴澶╋紝鏍煎紡涓恒€屾爣棰?| 浠诲姟1,浠诲姟2銆?, text);
   if (input === null) return;
   const parsed = input.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
     const parts = line.split('|');
     const title = (parts[0] || '').trim();
-    const tasks = (parts[1] || '').split(/[,，]/).map(t => t.trim()).filter(Boolean);
-    return { title: title || '学习任务', tasks: tasks.length ? tasks : ['学习任务 1'] };
+    const tasks = (parts[1] || '').split(/[,锛宂/).map(t => t.trim()).filter(Boolean);
+    return { title: title || '瀛︿範浠诲姟', tasks: tasks.length ? tasks : ['瀛︿範浠诲姟 1'] };
   });
   if (!parsed.length) return;
   state.customPlan = parsed;
-  state.planName = '我的自定义计划';
-  state.planProgress['我的自定义计划'] = {};
+  state.planName = '鎴戠殑鑷畾涔夎鍒?;
+  state.planProgress['鎴戠殑鑷畾涔夎鍒?] = {};
   save(); render();
 }
 
 function editDay(name, index) {
   const d = planDays(name, index);
-  const input = prompt('编辑第 ' + (index + 1) + ' 天：格式为「标题 | 任务1,任务2」', d.title + ' | ' + d.tasks.join(','));
+  const input = prompt('缂栬緫绗?' + (index + 1) + ' 澶╋細鏍煎紡涓恒€屾爣棰?| 浠诲姟1,浠诲姟2銆?, d.title + ' | ' + d.tasks.join(','));
   if (input === null) return;
   const parts = input.split('|');
   const title = (parts[0] || '').trim() || d.title;
-  const tasks = (parts[1] || '').split(/[,，]/).map(t => t.trim()).filter(Boolean);
+  const tasks = (parts[1] || '').split(/[,锛宂/).map(t => t.trim()).filter(Boolean);
   state.planOverrides[name] = state.planOverrides[name] || {};
   state.planOverrides[name][index] = { title: title, tasks: tasks.length ? tasks : d.tasks };
   save(); render();
@@ -346,8 +345,8 @@ function togglePlanTask(name, dayIndex, taskIndex) {
   const p = progressOf(name);
   const arr = p[dayIndex] || [];
   const nextValue = !arr[taskIndex];
-  if (nextValue && !window.confirm('确认完成这项今日任务吗？完成后将计入今日进度。')) return;
-  if (!nextValue && !window.confirm('确认取消这项任务的完成状态吗？')) return;
+  if (nextValue && !window.confirm('纭瀹屾垚杩欓」浠婃棩浠诲姟鍚楋紵瀹屾垚鍚庡皢璁″叆浠婃棩杩涘害銆?)) return;
+  if (!nextValue && !window.confirm('纭鍙栨秷杩欓」浠诲姟鐨勫畬鎴愮姸鎬佸悧锛?)) return;
   arr[taskIndex] = nextValue;
   p[dayIndex] = arr;
   save(); render();
@@ -355,8 +354,8 @@ function togglePlanTask(name, dayIndex, taskIndex) {
 
 function pickDay(index) {
   const name = currentPlanName();
-  if (!dayUnlocked(name, index)) { alert('请先完成前一天的全部任务'); return; }
-  if (index !== currentDayIndex(name)) { alert('这一天的任务还未解锁，先完成当天计划'); return; }
+  if (!dayUnlocked(name, index)) { alert('璇峰厛瀹屾垚鍓嶄竴澶╃殑鍏ㄩ儴浠诲姟'); return; }
+  if (index !== currentDayIndex(name)) { alert('杩欎竴澶╃殑浠诲姟杩樻湭瑙ｉ攣锛屽厛瀹屾垚褰撳ぉ璁″垝'); return; }
 }
 
 function resetPlanProgress() {
@@ -370,37 +369,37 @@ function completeToday() {
   const idx = currentDayIndex(name);
   const day = planDays(name, idx);
   const p = progressOf(name);
-  if (!window.confirm('确认完成今天的全部计划吗？')) return;
+  if (!window.confirm('纭瀹屾垚浠婂ぉ鐨勫叏閮ㄨ鍒掑悧锛?)) return;
   p[idx] = day.tasks.map(() => true);
   state.streak += 1;
   save(); render();
-  alert('今日计划已完成，连续学习 +1 天！下一天已解锁。');
+  alert('浠婃棩璁″垝宸插畬鎴愶紝杩炵画瀛︿範 +1 澶╋紒涓嬩竴澶╁凡瑙ｉ攣銆?);
 }
 
-/* ---------------- 专项训练 ---------------- */
-const PRACTICE_MODULES = ['听力', '词汇', '选词填空', '段落匹配', '阅读理解', '写作', '翻译'];
+/* ---------------- 涓撻」璁粌 ---------------- */
+const PRACTICE_MODULES = ['鍚姏', '璇嶆眹', '閫夎瘝濉┖', '娈佃惤鍖归厤', '闃呰鐞嗚В', '鍐欎綔', '缈昏瘧'];
 
 function practice() {
-  const cards = PRACTICE_MODULES.map(m => '<div class="task-row"><div class="icon">' + (m === '词汇' ? '📘' : m === '听力' ? '🎧' : m === '写作' ? '✍️' : m === '翻译' ? '🌐' : '📖') +
+  const cards = PRACTICE_MODULES.map(m => '<div class="task-row"><div class="icon">' + (m === '璇嶆眹' ? '馃摌' : m === '鍚姏' ? '馃帶' : m === '鍐欎綔' ? '鉁嶏笍' : m === '缈昏瘧' ? '馃寪' : '馃摉') +
     '</div><div class="task-info"><b>' + m + '</b><span class="muted">' + MODULE_TIPS[m] + '</span></div>' +
-    '<button class="ghost" onclick="openPractice(\'' + m + '\')">进入</button></div>').join('');
-  return '<div class="top"><div><div class="eyebrow">专项训练 · 外部题库</div><div class="title">训练中心</div></div>' +
-    '<span class="tag">共 7 类</span></div>' +
-    '<section class="card"><div class="section-title"><h3>选择一个模块开始</h3></div>' + cards + '</section>' +
-    '<section class="card" style="margin-top:18px"><h3>本地示例题</h3>' +
+    '<button class="ghost" onclick="openPractice(\'' + m + '\')">杩涘叆</button></div>').join('');
+  return '<div class="top"><div><div class="eyebrow">涓撻」璁粌 路 澶栭儴棰樺簱</div><div class="title">璁粌涓績</div></div>' +
+    '<span class="tag">鍏?7 绫?/span></div>' +
+    '<section class="card"><div class="section-title"><h3>閫夋嫨涓€涓ā鍧楀紑濮?/h3></div>' + cards + '</section>' +
+    '<section class="card" style="margin-top:18px"><h3>鏈湴绀轰緥棰?/h3>' +
     '<div class="muted">' + esc(question.stem) + '</div>' +
     '<div style="margin-top:12px">' + question.options.map(o => '<button class="option ' + (state.selected === o[0] ? 'selected' : '') + '" onclick="selectOpt(\'' + o[0] + '\')">' + esc(o) + '</button>').join('') + '</div>' +
-    (state.submitted ? '<div class="feedback"><b>' + (state.selected === question.answer ? '回答正确 🎉' : '回答错误，正确答案是 ' + question.answer) + '</b><br>' + esc(question.explain) + '</div>' : '') +
-    '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="primary" onclick="submitQ()">' + (state.submitted ? '重新作答' : '提交答案') + '</button>' +
-    '<button class="ghost" onclick="toggleWrong()">☆ 收藏 / 不确定</button>' +
-    '<button class="ghost" onclick="speakQuestion()">🔊 播放听力 ' + (state.listenPlays || 0) + '/' + (state.listenPlayLimit || 3) + '</button>' +
+    (state.submitted ? '<div class="feedback"><b>' + (state.selected === question.answer ? '鍥炵瓟姝ｇ‘ 馃帀' : '鍥炵瓟閿欒锛屾纭瓟妗堟槸 ' + question.answer) + '</b><br>' + esc(question.explain) + '</div>' : '') +
+    '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="primary" onclick="submitQ()">' + (state.submitted ? '閲嶆柊浣滅瓟' : '鎻愪氦绛旀') + '</button>' +
+    '<button class="ghost" onclick="toggleWrong()">鈽?鏀惰棌 / 涓嶇‘瀹?/button>' +
+    '<button class="ghost" onclick="speakQuestion()">馃攰 鎾斁鍚姏 ' + (state.listenPlays || 0) + '/' + (state.listenPlayLimit || 3) + '</button>' +
     '<select onchange="setSpeechRate(this.value)"><option value="0.75"' + (state.speechRate == 0.75 ? ' selected' : '') + '>0.75x</option><option value="0.85"' + (state.speechRate == 0.85 ? ' selected' : '') + '>0.85x</option><option value="1"' + (state.speechRate == 1 ? ' selected' : '') + '>1.0x</option><option value="1.25"' + (state.speechRate == 1.25 ? ' selected' : '') + '>1.25x</option></select></div></section>';
 }
 
 function openPractice(name) {
   const topic = 'https://examcrafts.com/cet/topic';
-  if (name === '词汇') {
-    const choice = prompt('选择词汇工具：\n输入 1 打开 单词森林\n输入 2 打开 keykey', '1');
+  if (name === '璇嶆眹') {
+    const choice = prompt('閫夋嫨璇嶆眹宸ュ叿锛歕n杈撳叆 1 鎵撳紑 鍗曡瘝妫灄\n杈撳叆 2 鎵撳紑 keykey', '1');
     if (choice === '1') window.open('https://wordforest.cn/', '_blank', 'noopener,noreferrer');
     if (choice === '2') window.open('https://keykey.cc/', '_blank', 'noopener,noreferrer');
     return;
@@ -408,15 +407,15 @@ function openPractice(name) {
   window.open(topic, '_blank', 'noopener,noreferrer');
 }
 
-/* ---------------- 模拟考试 ---------------- */
+/* ---------------- 妯℃嫙鑰冭瘯 ---------------- */
 function mock() {
-  return '<div class="top"><div><div class="eyebrow">完整模拟 · CET-4</div><div class="title">模拟考试</div></div><span class="tag">剩余 ' + daysLeft() + ' 天</span></div>' +
-    '<section class="card hero"><div class="eyebrow">Mock Test</div><h2>四级全真模拟卷</h2>' +
-    '<p>听力 · 阅读 · 写作 · 翻译　预计 125 分钟</p>' +
-    '<button class="primary" onclick="openExamCrafts()">开始模拟考试</button></section>' +
-    '<div class="grid" style="margin-top:18px"><section class="card stat"><div class="muted">考试时间轴</div>' +
-    '<p class="muted">9:00 验录入场<br>9:10-9:40 写作<br>9:40-10:05 听力<br>10:10-11:20 阅读与翻译</p></section>' +
-    '<section class="card stat"><div class="muted">性价比排序</div><p class="muted">听力 9.94 ＞ 阅读 6.21 ＞ 写作 3.55 ＝ 翻译 3.55<br>建议先攻听力，再攻阅读。</p></section></div>';
+  return '<div class="top"><div><div class="eyebrow">瀹屾暣妯℃嫙 路 CET-4</div><div class="title">妯℃嫙鑰冭瘯</div></div><span class="tag">鍓╀綑 ' + daysLeft() + ' 澶?/span></div>' +
+    '<section class="card hero"><div class="eyebrow">Mock Test</div><h2>鍥涚骇鍏ㄧ湡妯℃嫙鍗?/h2>' +
+    '<p>鍚姏 路 闃呰 路 鍐欎綔 路 缈昏瘧銆€棰勮 125 鍒嗛挓</p>' +
+    '<button class="primary" onclick="openExamCrafts()">寮€濮嬫ā鎷熻€冭瘯</button></section>' +
+    '<div class="grid" style="margin-top:18px"><section class="card stat"><div class="muted">鑰冭瘯鏃堕棿杞?/div>' +
+    '<p class="muted">9:00 楠屽綍鍏ュ満<br>9:10-9:40 鍐欎綔<br>9:40-10:05 鍚姏<br>10:10-11:20 闃呰涓庣炕璇?/p></section>' +
+    '<section class="card stat"><div class="muted">鎬т环姣旀帓搴?/div><p class="muted">鍚姏 9.94 锛?闃呰 6.21 锛?鍐欎綔 3.55 锛?缈昏瘧 3.55<br>寤鸿鍏堟敾鍚姏锛屽啀鏀婚槄璇汇€?/p></section></div>';
 }
 
 function openExamCrafts() {
@@ -425,98 +424,42 @@ function openExamCrafts() {
   save(); render();
 }
 
-/* ---------------- 学习资料 ---------------- */
-function addStudyPost(){const text=document.getElementById('studyPostInput')?.value.trim();if(!text){alert('请先写下你的方法');return}state.studyPosts=state.studyPosts||[];state.studyPosts.unshift({id:Date.now(),text,createdAt:new Date().toLocaleString('zh-CN'),author:'本地学习者'});save();render()} function deleteStudyPost(id){if(!confirm('确认删除这条方法吗？'))return;state.studyPosts=(state.studyPosts||[]).filter(p=>p.id!==id);save();render()} function materials() {
-  return '<div class="top"><div><div class="eyebrow">CET-4 备考资料库</div><div class="title">学习资料</div></div>' +
-    '<div class="study-links"><button class="ghost" onclick="openLearningSite()">BBC Learning English</button>' +
-    '<button class="ghost" onclick="openKoolearn()">新东方四级备考</button>' +
-    '<button class="ghost" onclick="openExamTopics()">ExamCrafts 题库</button>' +
-    '<button class="ghost" onclick="openGrammarSite()">语法学习</button></div></div>' +
-    '<div class="grid">' +
-    '<section class="card task"><h3>四级试卷结构</h3><p class="muted">总分 710 分 · 425 分过线 · 总时长 125 分钟</p>' +
-    '<div class="task-row"><div class="task-info"><b>写作</b><span class="muted">1题 · 15%（106.5分）· 30分钟</span></div><span class="tag">15%</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>听力</b><span class="muted">短篇新闻7题 + 长对话8题 + 篇章10题 · 35% · 25分钟</span></div><span class="tag">35%</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>阅读</b><span class="muted">选词填空10题 + 长篇匹配10题 + 仔细阅读10题 · 35% · 40分钟</span></div><span class="tag">35%</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>翻译</b><span class="muted">段落翻译1题 · 15%（106.5分）· 30分钟</span></div><span class="tag">15%</span></div></section>' +
-    '<section class="card side"><h3>四级作文模板</h3>' +
-    '<p class="muted"><b>议论文：</b>As is known to all, ______ has become a hot topic in recent years. First and foremost, ______. Moreover, ______. Furthermore, ______. In conclusion, ______. It is high time that we took effective measures to ______.</p>' +
-    '<p class="muted"><b>书信：</b>I am writing to express my ______ / apply for ______ / complain about ______. I would appreciate it if you could ______. I am looking forward to your early reply.</p>' +
-    '<p class="muted"><b>问题解决：</b>Nowadays, there are more and more ______. Confronted with this problem, we should take effective measures. For one thing, ______. For another, ______.</p>' +
-    '<p class="muted"><b>利弊对比：</b>Generally, its advantages can be seen as follows. But every coin has two sides. Through the above analysis, I believe that the positive aspects outweigh the negative ones.</p></section>' +
-    '<section class="card task"><h3>翻译技巧与必背句式</h3>' +
-    '<p class="muted">主干先行；长句拆短；不会就替换；固定句式直接套；灵活调整状语。</p>' +
-    '<p class="muted">被誉为：is regarded as · 被称为：is known as · 在……方面：in terms of · 越来越：more and more</p>' +
-    '<p class="muted">不仅而且：not only...but also... · 越来越重视：pay more and more attention to · 位于：be located in · 有着……的历史：have a history of</p>' +
-    '<h3>翻译高频词</h3>' +
-    '<p class="muted">社会发展：development, progress, improvement, popularity, convenience, efficiency, access</p>' +
-    '<p class="muted">传统文化：festival, tradition, custom, heritage, symbol, celebrate, honor, originate from</p>' +
-    '<p class="muted">教育生活：education, campus, habit, communication, reading, knowledge, skill, awareness</p>' +
-    '<p class="muted">科技类：technology, innovation, digital, network, artificial intelligence, smartphone, information</p></section>' +
-    '<section class="card side"><h3>高频词汇卡片</h3>' +
-    '<div class="task-row"><div class="task-info"><b>allocate /ˈæləkeɪt/</b><span class="muted">v. 分配；拨出 · We need to allocate more time to reading.</span></div><span class="tag">assign</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>reduce stress</b><span class="muted">减轻压力 · Regular exercise can reduce stress.</span></div><span class="tag">听力高频词组</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>contribute to</b><span class="muted">促成；有助于 · Reading contributes to language learning.</span></div><span class="tag">作文高频词组</span></div>' +
-    '<div class="task-row"><div class="task-info"><b>sustainable /səˈsteɪnəbl/</b><span class="muted">可持续的 · We need sustainable development.</span></div><span class="tag">翻译高频词</span></div></section>' +
-    '<section class="card task"><h3>知乎攻略提炼：高效四级备考框架</h3>' +
-    '<p class="muted"><b>核心原则：</b>以真题为中心，先做诊断，再按得分效率分配时间；基础薄弱时不要试图一次性背完全部词汇，优先掌握高频词、模糊词和真题语境。</p>' +
-    '<p class="muted"><b>词汇：</b>先快速筛出认识、模糊和陌生词，优先复习模糊词；做真题后把生词直接标在原句旁，利用语境重复记忆，避免只背孤立中文释义。</p>' +
-    '<p class="muted"><b>听力：</b>采用“限时泛听 → 逐句精听 → 对照原文复听”三步法。练习时提前读选项，抓数字、时间、地点和转折；单题不要过度纠结，边听边涂卡。</p>' +
-    '<p class="muted"><b>阅读：</b>建议优先做仔细阅读，再做段落匹配，最后做选词填空。使用 KLA：Keyword 圈关键词、Locate 回原文定位、Analyze 比较选项与原文的同义替换。</p>' +
-    '<p class="muted"><b>写作：</b>背“功能句”而非整篇范文，准备开头、论证、举例、转折和结尾句；限时练习先列提纲，再完成文章，确保结构清楚、语法少错。</p>' +
-    '<p class="muted"><b>翻译：</b>先提取主谓宾，再补充定语和状语；长句按意群拆分，不会的词用简单表达替代，优先保证关键信息完整。</p>' +
-    '<p class="muted"><b>短期冲刺：</b>时间越少越要聚焦真题、听力和阅读高分题型；每次训练都记录错因，并把复盘结果转化为下一天任务。</p></section>' +
-    '<p class="muted"><b>一、得分性价比：</b>性价比 = 分值 ÷ 时间。听力约 9.94，阅读约 6.21，写作与翻译各约 3.55。时间有限时先攻听力、再攻阅读，最后处理输出项。</p>' +
-    '<p class="muted"><b>二、常见误区：</b>不必先系统刷完整本单词书，也不必先补完整语法；四级看的是做题对错。尽量只刷真题，模拟题留到基础成型后。</p>' +
-    '<p class="muted"><b>三、词汇策略：</b>先扫一遍高频词表，划掉已认识的；优先背“有点印象但不确定”的模糊词，生词最后处理。做题时把模糊词直接标注在原句旁边。</p>' +
-    '<p class="muted"><b>四、听力内功：</b>泛听 → 精听 → 复听。精听时逐句暂停写下听到的单词，没听清处划线；复听时对照原文找出是生词还是连读弱读。一篇材料听十遍胜过十篇各听一遍。</p>' +
-    '<p class="muted"><b>五、听力技巧：</b>开头前三句一般没有答案，别慌；题目顺序与对话顺序一致，听到后面题目的答案可以先蒙前一题；四级答案约九成来自原文，听到什么选什么。</p>' +
-    '<p class="muted"><b>六、听力细节：</b>对话开始前读完选项；单题犹豫不超过 10 秒；边听边涂答题卡；考前先听一套“磨耳朵”。</p>' +
-    '<p class="muted"><b>七、阅读顺序：</b>按 CBA 做——先做 Section C 仔细阅读（20%），再做 Section B 段落匹配（10%），最后 Section A 选词填空（5%）。</p>' +
-    '<p class="muted"><b>八、KLA 法则：</b>K 圈题干关键词 → L 回原文定位 → A 分析选项匹配度。答案顺序与原文顺序一致，题文中同义替换处几乎必是考点。</p>' +
-    '<p class="muted"><b>九、匹配题与选词填空：</b>匹配题要多个关键词都对得上才算匹配，只匹配一两个多为陷阱；选词填空先判断词性，再注意名词复数、动词三单、形容词与副词的变化，实在拿不准就两个空都填同一个词。</p>' +
-    '<p class="muted"><b>十、作文提分：</b>背万能句与模板，而不是背整篇文章；练习时先只写结构不写全文，3 分钟构思 + 7 分钟组织句式。格式必须区分看图、观点、书信与报告。</p>' +
-    '<p class="muted"><b>十一、翻译保底：</b>人工阅卷看踩分点与语法错误；用基础词与简单句，优先把意思表达完整，宁可意译也不要空着；历史、文化、经济、社会类主题词汇单独记。</p>' +
-    '<p class="muted"><b>十二、考场安排：</b>8:45 验录入场，9:10 起写作 30 分钟，9:40 起听力 25 分钟，10:10 起阅读与翻译 70 分钟；携带身份证、准考证、HB-2B 铅笔与黑色签字笔。</p></section>' +
-    '<section class="card side"><h3>学习交流平台</h3><p class="muted">写下你的四级备考方法以及你的成长吧，内容保存在当前浏览器中，不会被其他人看到。</p><textarea id="studyPostInput" rows="4" placeholder="例如：我每天用精听+复述训练听力……" style="width:100%;padding:12px;border:1px solid #dfe4ee;border-radius:10px;resize:vertical"></textarea><button class="primary" style="margin-top:10px" onclick="addStudyPost()">发布我的方法</button>' +
-    '<div style="margin-top:16px">' + ((state.studyPosts||[]).length ? state.studyPosts.map(p=>'<div class="task-row" style="align-items:flex-start"><div class="icon">💡</div><div class="task-info"><b>'+esc(p.author||'学习者')+'</b><span class="muted">'+esc(p.createdAt||'')+'</span><p style="margin:6px 0;line-height:1.6">'+esc(p.text)+'</p><button class="ghost" onclick="deleteStudyPost('+p.id+')">删除</button></div></div>').join('') : '<p class="muted">这个只能你自己看到，记录你自己的成长和自己独特的方法吧！当你回看过来，会感慨万千的！</p>') + '</div></section>' +
-    '<p class="muted">表先后：first, second, finally, last but not least</p>' +
-    '<p class="muted">表因果：because, since, as, due to, therefore, thus, consequently</p>' +
-    '<p class="muted">表转折：but, however, though, even though, despite, in spite of, yet</p>' +
-    '<p class="muted">表递进：furthermore, moreover, in addition, besides, not only...but also...</p>' +
-    '<p class="muted">表对比：similarly, in comparison with, compared with, in contrast</p>' +
-    '<p class="muted">表举例：for instance, for example, such as, take...as an example</p>' +
-    '<h3>做题技巧</h3>' +
-    '<p class="muted">听力：抓数字时间地点与转折词。</p>' +
-    '<p class="muted">阅读：先看题干关键词定位。</p>' +
-    '<p class="muted">写作：模板句式保底。</p>' +
-    '<p class="muted">翻译：先拆主干再补修饰。</p></section>' +
-    '</div>';
+/* ---------------- 瀛︿範璧勬枡 ---------------- */
+function materials() {
+  const posts = state.studyPosts || [];
+  const postHtml = posts.length ? posts.map(p => '<article class="community-post"><div class="post-head"><div class="post-avatar">' + (p.author || '瀛?) .slice(0,1) + '</div><div><b>' + esc(p.author || '鏈湴瀛︿範鑰?) + '</b><span class="muted">' + esc(p.createdAt || '') + '</span></div><button class="post-delete" onclick="deleteStudyPost(' + p.id + ')">鍒犻櫎</button></div><p>' + esc(p.text) + '</p></article>').join('') : '<div class="empty-state">杩樻病鏈夋柟娉曞垎浜紝鎴愪负绗竴涓垎浜€呭惂銆?/div>';
+  return '<div class="top"><div><div class="eyebrow">CET-4 澶囪€冭祫鏂欏簱</div><div class="title">瀛︿範璧勬枡</div><p class="muted">鎶婂鏉傚唴瀹规暣鐞嗘垚鍙墽琛岀殑瀛︿範鍗＄墖</p></div><div class="study-links"><button class="ghost" onclick="openLearningSite()">BBC Learning English</button><button class="ghost" onclick="openKoolearn()">鏂颁笢鏂瑰洓绾у鑰?/button><button class="ghost" onclick="openExamTopics()">ExamCrafts 棰樺簱</button><button class="primary" onclick="openGrammarSite()">璇硶瀛︿範</button></div></div>' +
+    '<div class="resource-grid"><section class="resource-card accent-blue"><div class="resource-icon">鈼?/div><div><span class="resource-label">鑰冭瘯鍦板浘</span><h3>鍥涚骇璇曞嵎缁撴瀯</h3><p>鎬诲垎 710 路 425 鍒嗚繃绾?路 125 鍒嗛挓</p></div><div class="score-pills"><span>鍐欎綔 15%</span><span>鍚姏 35%</span><span>闃呰 35%</span><span>缈昏瘧 15%</span></div></section><section class="resource-card accent-purple"><div class="resource-icon">鉁?/div><div><span class="resource-label">杈撳嚭鎻愬垎</span><h3>浣滄枃妯℃澘</h3><p>璁鏂?路 涔︿俊 路 闂瑙ｅ喅 路 鍒╁紛瀵规瘮</p></div><button class="card-link" onclick="document.getElementById(&quot;writingCard&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">鏌ョ湅妯℃澘 鈫?/button></section><section class="resource-card accent-orange"><div class="resource-icon">鏂?/div><div><span class="resource-label">缈昏瘧琛ㄨ揪</span><h3>鎶€宸т笌楂橀璇?/h3><p>鍏堜富骞层€佸悗淇グ锛涗紭鍏堜繚璇佹剰鎬濆畬鏁?/p></div><button class="card-link" onclick="document.getElementById(&quot;translationCard&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">鏌ョ湅璇嶈〃 鈫?/button></section><section class="resource-card accent-green"><div class="resource-icon">鉁?/div><div><span class="resource-label">楂樻晥鏂规硶</span><h3>澶囪€冩敾鐣?/h3><p>鐪熼椹卞姩 路 鍚姏绮惧惉 路 KLA 闃呰娉?/p></div><button class="card-link" onclick="document.getElementById(&quot;strategyCard&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">鏌ョ湅鏀荤暐 鈫?/button></section></div>' +
+    '<div class="resource-columns"><section class="card resource-section" id="writingCard"><div class="resource-section-head"><div><span class="eyebrow">Writing</span><h3>鍥涚骇浣滄枃妯℃澘</h3></div><span class="tag">120鈥?80 璇?/span></div><div class="template-list"><div><b>璁鏂?/b><p>As is known to all, ______ has become a hot topic in recent years.<br>First and foremost, ______. Moreover, ______. Furthermore, ______.<br>In conclusion, ______.</p></div><div><b>涔︿俊 / 搴旂敤鏂?/b><p>I am writing to express my ______ / apply for ______ / complain about ______.<br>I would appreciate it if you could ______.</p></div><div><b>闂瑙ｅ喅鍨?/b><p>Nowadays, there are more and more ______. Confronted with this problem, we should take effective measures.</p></div><div><b>鍒╁紛瀵规瘮鍨?/b><p>Generally, its advantages can be seen as follows. But every coin has two sides.</p></div></div></section><section class="card resource-section" id="translationCard"><div class="resource-section-head"><div><span class="eyebrow">Translation</span><h3>缈昏瘧鎶€宸т笌璇嶆眹</h3></div><span class="tag">楂橀鑰冪偣</span></div><div class="tip-list"><p><b>01</b> 涓诲共鍏堣锛氬厛鎻愬彇涓昏皳瀹撅紝鍐嶈ˉ淇グ鎴愬垎</p><p><b>02</b> 闀垮彞鎷嗙煭锛氭寜鎰忕兢鎷嗘垚 2鈥? 涓畝鍗曞彞</p><p><b>03</b> 涓嶄細灏辨浛鎹細鐢ㄧ畝鍗曡瘝淇濊瘉淇℃伅瀹屾暣</p><p><b>04</b> 鍥哄畾鍙ュ紡锛歩s regarded as 路 in terms of 路 more and more</p><p><b>05</b> 楂橀璇嶏細heritage 路 efficiency 路 innovation 路 awareness</p></div></section></div>' +
+    '<section class="card resource-section" id="strategyCard"><div class="resource-section-head"><div><span class="eyebrow">Strategy</span><h3>楂樻晥澶囪€冩敾鐣?/h3></div><span class="tag">鍙墽琛?/span></div><div class="strategy-grid"><div><b>璇嶆眹</b><p>浼樺厛澶嶄範楂橀璇嶅拰鈥滆杩囦絾妯＄硦鈥濈殑璇嶏紝缁撳悎鐪熼璇璁板繂銆?/p></div><div><b>鍚姏</b><p>娉涘惉 鈫?绮惧惉 鈫?澶嶅惉锛涙彁鍓嶈閫夐」锛屾姄鏁板瓧銆佽浆鎶樺拰鍚屼箟鏇挎崲銆?/p></div><div><b>闃呰</b><p>鍏堜粩缁嗛槄璇伙紝鍐嶆钀藉尮閰嶏紝鏈€鍚庨€夎瘝濉┖锛涗娇鐢?KLA 瀹氫綅娉曘€?/p></div><div><b>鍐欎綔涓庣炕璇?/b><p>鑳屽姛鑳藉彞涓嶈儗鏁寸瘒锛岀炕璇戝厛涓诲共鍚庝慨楗帮紝淇濊瘉琛ㄨ揪瀹屾暣銆?/p></div></div></section>' +
+    '<section class="card community-card"><div class="resource-section-head"><div><span class="eyebrow">Community</span><h3>瀛︿範浜ゆ祦骞冲彴</h3><p class="muted">鍒嗕韩浣犵殑鏂规硶锛屼篃鐪嬬湅鍒汉鐨勫鑰冪粡楠?/p></div><span class="tag">鏈湴鐣欒█</span></div><div class="post-composer"><textarea id="studyPostInput" rows="3" placeholder="鍐欎笅浣犵殑鍥涚骇澶囪€冩柟娉曗€︹€?></textarea><div class="composer-foot"><span class="muted">寤鸿鍒嗕韩鍏蜂綋銆佸彲鎵ц鐨勬柟娉?/span><button class="primary" onclick="addStudyPost()">鍙戝竷鏂规硶</button></div></div><div class="post-list">' + postHtml + '</div></section></div>';
 }
-
+  return '<div class="top"><div><div class="eyebrow">CET-4 澶囪€冭祫鏂欏簱</div><div class="title">瀛︿範璧勬枡</div></div>' +
+function addStudyPost(){const text=document.getElementById('studyPostInput')?.value.trim();if(!text){alert('璇峰厛鍐欎笅浣犵殑鏂规硶');return}state.studyPosts=state.studyPosts||[];state.studyPosts.unshift({id:Date.now(),text,createdAt:new Date().toLocaleString('zh-CN'),author:'鏈湴瀛︿範鑰?});save();render()} function deleteStudyPost(id){if(!window.confirm('纭鍒犻櫎杩欐潯鏂规硶鍚楋紵'))return;state.studyPosts=(state.studyPosts||[]).filter(p=>p.id!==id);save();render()}
 function openLearningSite() { window.open('https://www.bbc.co.uk/learningenglish/', '_blank', 'noopener,noreferrer'); }
 function openKoolearn() { window.open('https://cet4.koolearn.com/beikao/', '_blank', 'noopener,noreferrer'); }
 function openExamTopics() { window.open('https://examcrafts.com/cet/topic', '_blank', 'noopener,noreferrer'); }
 function openGrammarSite() { window.open('https://www.englishgrammar.org/', '_blank', 'noopener,noreferrer'); }
 
-/* ---------------- 设置 ---------------- */
+/* ---------------- 璁剧疆 ---------------- */
 function settings() {
-  return '<div class="top"><div><div class="eyebrow">个性化你的冲刺节奏</div><div class="title">我的设置</div></div></div>' +
+  return '<div class="top"><div><div class="eyebrow">涓€у寲浣犵殑鍐插埡鑺傚</div><div class="title">鎴戠殑璁剧疆</div></div></div>' +
     '<section class="card settings">' +
-    '<h3>每日学习时长</h3>' +
+    '<h3>姣忔棩瀛︿範鏃堕暱</h3>' +
     '<div class="duration-input"><input type="number" min="0" max="12" value="' + (state.studyHours || 0) + '" onchange="state.studyHours=this.value;save();render()"><b>h</b>' +
     '<input type="number" min="0" max="59" value="' + (state.studyMinutes || 0) + '" onchange="state.studyMinutes=this.value;save();render()"><b>min</b></div>' +
-    '<p class="muted">首页与计划将显示：' + durationText() + '</p>' +
-    '<label>考试日期</label><input type="date" value="' + state.exam + '" onchange="state.exam=this.value;save();render()">' +
-    '<label>目标分数</label><input type="number" value="' + state.target + '" onchange="state.target=this.value;save()">' +
-    '<label>当前计划</label><select onchange="changePlan(this.value)">' + planNames().map(n => '<option' + (n === currentPlanName() ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
-    '<h3 style="margin-top:22px">每日学习提醒</h3>' +
-    '<label><input type="checkbox" ' + (state.reminderEnabled ? 'checked' : '') + ' onchange="toggleReminder(this.checked)"> 开启浏览器提醒</label>' +
-    '<label>提醒时间</label><input type="time" value="' + (state.reminderTime || '20:00') + '" onchange="state.reminderTime=this.value;save()">' +
-    '<p class="muted">需要允许浏览器通知权限，页面保持打开时会按时提醒。</p>' +
-    '<button class="primary" style="margin-top:20px" onclick="alert(\'设置已保存\')">保存设置</button></section>';
+    '<p class="muted">棣栭〉涓庤鍒掑皢鏄剧ず锛? + durationText() + '</p>' +
+    '<label>鑰冭瘯鏃ユ湡</label><input type="date" value="' + state.exam + '" onchange="state.exam=this.value;save();render()">' +
+    '<label>鐩爣鍒嗘暟</label><input type="number" value="' + state.target + '" onchange="state.target=this.value;save()">' +
+    '<label>褰撳墠璁″垝</label><select onchange="changePlan(this.value)">' + planNames().map(n => '<option' + (n === currentPlanName() ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
+    '<h3 style="margin-top:22px">姣忔棩瀛︿範鎻愰啋</h3>' +
+    '<label><input type="checkbox" ' + (state.reminderEnabled ? 'checked' : '') + ' onchange="toggleReminder(this.checked)"> 寮€鍚祻瑙堝櫒鎻愰啋</label>' +
+    '<label>鎻愰啋鏃堕棿</label><input type="time" value="' + (state.reminderTime || '20:00') + '" onchange="state.reminderTime=this.value;save()">' +
+    '<p class="muted">闇€瑕佸厑璁告祻瑙堝櫒閫氱煡鏉冮檺锛岄〉闈繚鎸佹墦寮€鏃朵細鎸夋椂鎻愰啋銆?/p>' +
+    '<button class="primary" style="margin-top:20px" onclick="alert(\'璁剧疆宸蹭繚瀛榎')">淇濆瓨璁剧疆</button></section>';
 }
 
-/* ---------------- 交互 ---------------- */
+/* ---------------- 浜や簰 ---------------- */
 function go(page) { state.page = page; save(); render(); }
 function toggleTask(i) { state.done[i] = !state.done[i]; save(); render(); }
 
@@ -525,10 +468,10 @@ function selectOpt(letter) {
 }
 
 function submitQ() {
-  if (!state.selected) { alert('请先选择一个答案'); return; }
+  if (!state.selected) { alert('璇峰厛閫夋嫨涓€涓瓟妗?); return; }
   if (!state.submitted && state.selected !== question.answer) {
     const exists = state.wrong.some(w => w.q === question.stem);
-    if (!exists) state.wrong.push({ module: '听力', q: question.stem, a: state.selected, correct: question.answer, tip: question.explain });
+    if (!exists) state.wrong.push({ module: '鍚姏', q: question.stem, a: state.selected, correct: question.answer, tip: question.explain });
   }
   state.submitted = !state.submitted;
   save(); render();
@@ -537,7 +480,7 @@ function submitQ() {
 function toggleWrong() {
   const exists = state.wrong.some(w => w.q === question.stem);
   if (exists) state.wrong = state.wrong.filter(w => w.q !== question.stem);
-  else state.wrong.push({ module: '听力', q: question.stem, a: state.selected || '未作答', correct: question.answer, tip: question.explain });
+  else state.wrong.push({ module: '鍚姏', q: question.stem, a: state.selected || '鏈綔绛?, correct: question.answer, tip: question.explain });
   save(); render();
 }
 
@@ -548,11 +491,11 @@ function master(index) {
 
 function checkIn() {
   const today = new Date().toISOString().slice(0, 10);
-  if (state.checkIn === today) { alert('今天已经打卡过了'); return; }
+  if (state.checkIn === today) { alert('浠婂ぉ宸茬粡鎵撳崱杩囦簡'); return; }
   state.checkIn = today;
   state.streak += 1;
   save(); render();
-  alert('打卡成功，连续学习天数 +1！');
+  alert('鎵撳崱鎴愬姛锛岃繛缁涔犲ぉ鏁?+1锛?);
 }
 
 function setResetMode(mode) { state.studyResetMode = mode; save(); render(); }
@@ -566,8 +509,8 @@ function resetStudyCounters() {
 function setSpeechRate(rate) { state.speechRate = Number(rate); save(); render(); }
 
 function speakQuestion() {
-  if ((state.listenPlays || 0) >= (state.listenPlayLimit || 3)) { alert('本题听力播放次数已用完'); return; }
-  if (!('speechSynthesis' in window)) { alert('当前浏览器不支持语音播放'); return; }
+  if ((state.listenPlays || 0) >= (state.listenPlayLimit || 3)) { alert('鏈鍚姏鎾斁娆℃暟宸茬敤瀹?); return; }
+  if (!('speechSynthesis' in window)) { alert('褰撳墠娴忚鍣ㄤ笉鏀寔璇煶鎾斁'); return; }
   state.listenPlays = (state.listenPlays || 0) + 1;
   save(); render();
   speechSynthesis.cancel();
@@ -613,7 +556,7 @@ function startPomodoro() {
       state.weeklyStudyMinutes = (state.weeklyStudyMinutes || 0) + 25;
       save(); render();
       playEndSound();
-      alert('25 分钟专注完成，请休息 5 分钟！');
+      alert('25 鍒嗛挓涓撴敞瀹屾垚锛岃浼戞伅 5 鍒嗛挓锛?);
     } else {
       save();
       const el = document.querySelector('.timer-display');
@@ -634,7 +577,7 @@ function toggleReminder(enabled) {
   save();
   if (enabled && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
   render();
-  alert(enabled ? '每日提醒已开启' : '每日提醒已关闭');
+  alert(enabled ? '姣忔棩鎻愰啋宸插紑鍚? : '姣忔棩鎻愰啋宸插叧闂?);
 }
 
 function checkReminder() {
@@ -646,35 +589,35 @@ function checkReminder() {
     state.lastReminder = today;
     save();
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('CET-4 学习提醒', { body: '今天的学习计划还没有完成，开始学习吧！' });
+      new Notification('CET-4 瀛︿範鎻愰啋', { body: '浠婂ぉ鐨勫涔犺鍒掕繕娌℃湁瀹屾垚锛屽紑濮嬪涔犲惂锛? });
     } else {
-      alert('CET-4 学习提醒：今天的学习计划还没有完成！');
+      alert('CET-4 瀛︿範鎻愰啋锛氫粖澶╃殑瀛︿範璁″垝杩樻病鏈夊畬鎴愶紒');
     }
   }
 }
 setInterval(checkReminder, 30000);
 
-/* ---------------- 题目数据 ---------------- */
+/* ---------------- 棰樼洰鏁版嵁 ---------------- */
 const question = {
-  module: '听力',
+  module: '鍚姏',
   stem: 'The woman suggests that the man should _____ before the interview.',
   options: ['A. prepare a presentation', 'B. review the company website', 'C. call the manager', 'D. change his schedule'],
   answer: 'B',
-  explain: '关键词 know more about the company 对应 review the company website。'
+  explain: '鍏抽敭璇?know more about the company 瀵瑰簲 review the company website銆?
 };
 
-/* ---------------- 渲染 ---------------- */
+/* ---------------- 娓叉煋 ---------------- */
 function render() {
   const pages = {
-    '今日': dashboard,
-    '计划': plan,
-    '专项训练': practice,
-    '学习资料': materials,
-    '模拟考试': mock,
-    '我的设置': settings
+    '浠婃棩': dashboard,
+    '璁″垝': plan,
+    '涓撻」璁粌': practice,
+    '瀛︿範璧勬枡': materials,
+    '妯℃嫙鑰冭瘯': mock,
+    '鎴戠殑璁剧疆': settings
   };
   const body = (pages[state.page] || dashboard)();
   document.getElementById('app').innerHTML = '<div class="app">' + nav() + '<main class="main">' + body + '</main>' + mobile() + '</div>';
 }
 
-render();
+render();
